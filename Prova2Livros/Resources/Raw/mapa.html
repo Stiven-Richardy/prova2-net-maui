@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Localização Atual</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background-color: #e2e8f0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        #map {
+            height: 100vh;
+            width: 100vw;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script>
+                var streetLayer = L.tileLayer(
+                    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+                    {
+                        maxZoom: 19,
+                        attribution: 'Tiles &copy; Esri'
+                    }
+                );
+
+                var satelliteLayer = L.tileLayer(
+                    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                    {
+                        maxZoom: 19,
+                        attribution: 'Tiles &copy; Esri'
+                    }
+                );
+
+                var hybridLayer = L.layerGroup([
+                    L.tileLayer(
+                        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                        { maxZoom: 19, attribution: 'Tiles &copy; Esri' }
+                    ),
+                    L.tileLayer(
+                        'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+                        { maxZoom: 19 }
+                    )
+                ]);
+
+                var map = L.map('map', {
+                    center: [-23.8950, -46.4253],
+                    zoom: 12,
+                    layers: [streetLayer],
+                    zoomControl: true
+                });
+
+                L.control.layers({
+                    "Rua": streetLayer,
+                    "Satélite": satelliteLayer,
+                    "Híbrido": hybridLayer
+                }).addTo(map);
+
+                var marker = null;
+                var accuracyCircle = null;
+
+                function atualizarLocalizacao(lat, lng, accuracyMeters, titulo, subtitulo) {
+                    var pos = L.latLng(lat, lng);
+
+                    if (marker) {
+                        map.removeLayer(marker);
+                    }
+                    if (accuracyCircle) {
+                        map.removeLayer(accuracyCircle);
+                    }
+
+                    if (accuracyMeters && accuracyMeters > 0) {
+                        accuracyCircle = L.circle(pos, {
+                            radius: Math.min(accuracyMeters, 5000),
+                            color: '#2563EB',
+                            weight: 2,
+                            fillColor: '#2563EB',
+                            fillOpacity: 0.14
+                        }).addTo(map);
+                    }
+
+                    marker = L.marker(pos).addTo(map);
+                    marker.bindPopup("<b>" + titulo + "</b><br>" + subtitulo).openPopup();
+
+                    map.setView(pos, 16, { animate: true });
+                }
+    </script>
+</body>
+</html>

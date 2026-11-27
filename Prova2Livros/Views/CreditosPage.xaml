@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Prova2Livros.Views.CreditosPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource AppBg}">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <Grid Grid.Row="0" ColumnDefinitions="Auto, *" Padding="16,16,20,8" ColumnSpacing="12" MaximumWidthRequest="760">
+            <Border Grid.Column="0"
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    BackgroundColor="{StaticResource CardBg}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnVoltarTapped" />
+                </Border.GestureRecognizers>
+                <Path Data="M15.41,7.41L14,6L8,12L14,18L15.41,16.59L10.83,12L15.41,7.41Z"
+                      Fill="{StaticResource TextPrimary}"
+                      Aspect="Uniform"
+                      WidthRequest="20"
+                      HeightRequest="20"
+                      HorizontalOptions="Center"
+                      VerticalOptions="Center"
+                      InputTransparent="True" />
+            </Border>
+
+            <Label Grid.Column="1"
+                   Text="Créditos"
+                   TextColor="{StaticResource TextPrimary}"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,10,20,24" Spacing="18" MaximumWidthRequest="760">
+
+                <Border BackgroundColor="{StaticResource HeaderBg}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 22"
+                        Padding="22">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Gestão de Livros (.NET MAUI)"
+                               TextColor="{StaticResource White}"
+                               FontSize="22"
+                               FontAttributes="Bold" />
+                        <Label Text="Análise e Desenvolvimento de Sistemas (ADS 671)&#10;IFSP — Campus Cubatão&#10;Prof. Me. Wellington Tuler Moraes"
+                               TextColor="{StaticResource Gray300}"
+                               FontSize="13"
+                               LineHeight="1.35" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="DESENVOLVIDO POR"
+                       TextColor="{StaticResource TextMuted}"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       Margin="4,4,0,-6" />
+
+                <Border BackgroundColor="{StaticResource CardBg}"
+                        Stroke="{StaticResource CardBorder}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16">
+                    <Grid ColumnDefinitions="Auto, *" ColumnSpacing="14">
+                        <Border Grid.Column="0"
+                                WidthRequest="48"
+                                HeightRequest="48"
+                                BackgroundColor="{StaticResource BrandSoftBg}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 24"
+                                VerticalOptions="Center">
+                            <Label Text="SR"
+                                   TextColor="{StaticResource BrandPrimary}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Stiven Richardy Silva Rodrigues"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   FontSize="16"
+                                   FontAttributes="Bold" />
+                            <Label Text="Estudante de Análise e Desenvolvimento de Sistemas | IFSP — Campus Cubatão"
+                                   TextColor="{StaticResource TextSecondary}"
+                                   FontSize="13" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Border BackgroundColor="{StaticResource CardBg}"
+                        Stroke="{StaticResource CardBorder}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16">
+                    <Grid ColumnDefinitions="Auto, *" ColumnSpacing="14">
+                        <Border Grid.Column="0"
+                                WidthRequest="48"
+                                HeightRequest="48"
+                                BackgroundColor="{StaticResource MapSoftBg}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 24"
+                                VerticalOptions="Center">
+                            <Label Text="GM"
+                                   TextColor="{StaticResource MapAccent}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Guilherme Mendes de Sousa"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   FontSize="16"
+                                   FontAttributes="Bold" />
+                            <Label Text="Estudante de Análise e Desenvolvimento de Sistemas | IFSP — Campus Cubatão"
+                                   TextColor="{StaticResource TextSecondary}"
+                                   FontSize="13" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Border BackgroundColor="{StaticResource Gray100}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14">
+                    <Label Text="Tecnologias: .NET 10 MAUI • C# • XAML • SQLite • Geolocalização • Leaflet"
+                           TextColor="{StaticResource TextSecondary}"
+                           FontSize="12"
+                           HorizontalTextAlignment="Center" />
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="2"
+                BackgroundColor="{StaticResource CardBg}"
+                Stroke="{StaticResource CardBorder}"
+                StrokeThickness="1"
+                Padding="20,14">
+            <Button Text="Voltar ao Aplicativo"
+                    BackgroundColor="{StaticResource HeaderBg}"
+                    TextColor="{StaticResource White}"
+                    FontAttributes="Bold"
+                    CornerRadius="14"
+                    HeightRequest="48"
+                    MaximumWidthRequest="720"
+                    Clicked="OnFecharClicked" />
+        </Border>
+
+    </Grid>
+</ContentPage>

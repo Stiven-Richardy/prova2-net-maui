@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Prova2Livros.Views.LivrosPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Prova2Livros.Models"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource AppBg}">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource HeaderBg}"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 0,0,28,28"
+                Padding="22,20,22,18">
+            <VerticalStackLayout Spacing="16" MaximumWidthRequest="860">
+
+                <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
+                        <Label Text="Meus Livros"
+                               TextColor="{StaticResource White}"
+                               FontSize="28"
+                               FontAttributes="Bold" />
+                        <Label x:Name="ContadorLabel"
+                               Text="0 livros cadastrados"
+                               TextColor="{StaticResource Gray400}"
+                               FontSize="13" />
+                    </VerticalStackLayout>
+
+                    <Border Grid.Column="1"
+                            WidthRequest="44"
+                            HeightRequest="44"
+                            BackgroundColor="{StaticResource MapAccent}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 22"
+                            VerticalOptions="Center">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnMapaTapped" />
+                        </Border.GestureRecognizers>
+                        <Path Data="M12,2C8.13,2 5,5.13 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9C19,5.13 15.87,2 12,2ZM12,11.5C10.62,11.5 9.5,10.38 9.5,9C9.5,7.62 10.62,6.5 12,6.5C13.38,6.5 14.5,7.62 14.5,9C14.5,10.38 13.38,11.5 12,11.5Z"
+                              Fill="White"
+                              Aspect="Uniform"
+                              WidthRequest="20"
+                              HeightRequest="20"
+                              HorizontalOptions="Center"
+                              VerticalOptions="Center"
+                              InputTransparent="True" />
+                    </Border>
+
+                    <Border Grid.Column="2"
+                            WidthRequest="44"
+                            HeightRequest="44"
+                            BackgroundColor="{StaticResource HeaderSurface}"
+                            Stroke="{StaticResource Gray600}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 22"
+                            VerticalOptions="Center">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCreditosTapped" />
+                        </Border.GestureRecognizers>
+                        <Path Data="M11,7H13V9H11V7ZM11,11H13V17H11V11ZM12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2ZM12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20Z"
+                              Fill="White"
+                              Aspect="Uniform"
+                              WidthRequest="21"
+                              HeightRequest="21"
+                              HorizontalOptions="Center"
+                              VerticalOptions="Center"
+                              InputTransparent="True" />
+                    </Border>
+                </Grid>
+
+                <Border x:Name="BuscaBorder"
+                        BackgroundColor="{StaticResource HeaderSurface}"
+                        Stroke="#334155"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14,2">
+                    <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="10">
+                        <Path Grid.Column="0"
+                              Data="M15.5,14H14.71L14.43,13.73C15.41,12.59 16,11.11 16,9.5C16,5.91 13.09,3 9.5,3C5.91,3 3,5.91 3,9.5C3,13.09 5.91,16 9.5,16C11.11,16 12.59,15.41 13.73,14.43L14,14.71V15.5L19,20.49L20.49,19L15.5,14ZM9.5,14C7.01,14 5,11.99 5,9.5C5,7.01 7.01,5 9.5,5C11.99,5 14,7.01 14,9.5C14,11.99 11.99,14 9.5,14Z"
+                              Fill="{StaticResource Gray400}"
+                              Aspect="Uniform"
+                              WidthRequest="18"
+                              HeightRequest="18"
+                              VerticalOptions="Center" />
+                        <Entry x:Name="BuscaEntry"
+                               Grid.Column="1"
+                               Placeholder="Buscar por livro, autor ou ISBN..."
+                               PlaceholderColor="{StaticResource Gray400}"
+                               TextColor="{StaticResource White}"
+                               BackgroundColor="Transparent"
+                               FontSize="14"
+                               Focused="OnBuscaFocused"
+                               Unfocused="OnBuscaUnfocused"
+                               TextChanged="OnBuscaTextChanged" />
+                        <Button x:Name="LimparBuscaBtn"
+                                Grid.Column="2"
+                                Text="✕"
+                                TextColor="{StaticResource Gray400}"
+                                BackgroundColor="Transparent"
+                                FontSize="14"
+                                Padding="6,0"
+                                IsVisible="False"
+                                Clicked="OnLimparBuscaClicked" />
+                    </Grid>
+                </Border>
+
+                <Grid ColumnDefinitions="Auto, Auto" ColumnSpacing="28" Margin="4,2,0,0">
+                    <VerticalStackLayout Grid.Column="0" Spacing="6">
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAbaTodosTapped" />
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Label x:Name="AbaTodosLabel"
+                               Text="Todos (A–Z)"
+                               TextColor="{StaticResource White}"
+                               FontSize="14"
+                               FontAttributes="Bold" />
+                        <BoxView x:Name="AbaTodosIndicador"
+                                 HeightRequest="3"
+                                 CornerRadius="2"
+                                 Color="{StaticResource BrandPrimary}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAbaRecentesTapped" />
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Label x:Name="AbaRecentesLabel"
+                               Text="Recentes"
+                               TextColor="{StaticResource Gray400}"
+                               FontSize="14" />
+                        <BoxView x:Name="AbaRecentesIndicador"
+                                 HeightRequest="3"
+                                 CornerRadius="2"
+                                 Color="Transparent" />
+                    </VerticalStackLayout>
+                </Grid>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="1" Padding="22,16,22,0">
+            <Grid MaximumWidthRequest="860">
+                <CollectionView x:Name="LivrosCollection"
+                                SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.Footer>
+                        <BoxView HeightRequest="96" Color="Transparent" />
+                    </CollectionView.Footer>
+
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout VerticalOptions="Center"
+                                             HorizontalOptions="Center"
+                                             Spacing="12"
+                                             Padding="32,60">
+                            <Border WidthRequest="76"
+                                    HeightRequest="76"
+                                    BackgroundColor="{StaticResource BrandSoftBg}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 38"
+                                    HorizontalOptions="Center">
+                                <Path Data="M18,2H6C4.9,2 4,2.9 4,4V20C4,21.1 4.9,22 6,22H18C19.1,22 20,21.1 20,20V4C20,2.9 19.1,2 18,2ZM9,4H11V9L10,8.25L9,9V4ZM18,20H6V4H7V13L10,10.75L13,13V4H18V20Z"
+                                      Fill="{StaticResource BrandPrimary}"
+                                      Aspect="Uniform"
+                                      WidthRequest="34"
+                                      HeightRequest="34"
+                                      HorizontalOptions="Center"
+                                      VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="Nenhum livro encontrado"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center" />
+                            <Label Text="Toque no botão + para cadastrar um livro."
+                                   TextColor="{StaticResource TextMuted}"
+                                   FontSize="14"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Livro">
+                            <Border BackgroundColor="{StaticResource CardBg}"
+                                    Stroke="{StaticResource CardBorder}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 16"
+                                    Padding="16,14"
+                                    Margin="2,2,6,4">
+                                <Border.Shadow>
+                                    <Shadow Brush="#0F172A" Offset="0,3" Radius="10" Opacity="0.06" />
+                                </Border.Shadow>
+
+                                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
+
+                                    <Grid Grid.Column="0" ColumnDefinitions="Auto, *" ColumnSpacing="14">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnLivroTapped" />
+                                        </Grid.GestureRecognizers>
+
+                                        <Border Grid.Column="0"
+                                                WidthRequest="48"
+                                                HeightRequest="48"
+                                                BackgroundColor="{Binding AvatarFundo}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 14"
+                                                VerticalOptions="Center">
+                                            <Label Text="{Binding Iniciais}"
+                                                   TextColor="{Binding AvatarTexto}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center" />
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                            <Label Text="{Binding Nome}"
+                                                   TextColor="{StaticResource TextPrimary}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding Autor}"
+                                                   TextColor="{StaticResource TextSecondary}"
+                                                   FontSize="13"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Border BackgroundColor="{StaticResource Gray100}"
+                                                    StrokeThickness="0"
+                                                    StrokeShape="RoundRectangle 6"
+                                                    Padding="8,3"
+                                                    HorizontalOptions="Start"
+                                                    Margin="0,2,0,0">
+                                                <Label Text="{Binding IsbnFormatado, StringFormat='ISBN {0}'}"
+                                                       TextColor="{StaticResource TextSecondary}"
+                                                       FontSize="11"
+                                                       FontAttributes="Bold" />
+                                            </Border>
+                                        </VerticalStackLayout>
+                                    </Grid>
+
+                                    <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                                        <Border WidthRequest="38"
+                                                HeightRequest="38"
+                                                BackgroundColor="{StaticResource BrandSoftBg}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 10">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnEditarItemTapped" />
+                                            </Border.GestureRecognizers>
+                                            <Path Data="M3,17.25V21H6.75L17.81,9.94L14.06,6.19L3,17.25ZM20.71,7.04C21.1,6.65 21.1,6.02 20.71,5.63L18.37,3.29C17.98,2.9 17.35,2.9 16.96,3.29L15.13,5.12L18.88,8.87L20.71,7.04Z"
+                                                  Fill="{StaticResource BrandPrimary}"
+                                                  Aspect="Uniform"
+                                                  WidthRequest="16"
+                                                  HeightRequest="16"
+                                                  HorizontalOptions="Center"
+                                                  VerticalOptions="Center"
+                                                  InputTransparent="True" />
+                                        </Border>
+
+                                        <Border WidthRequest="38"
+                                                HeightRequest="38"
+                                                BackgroundColor="{StaticResource DangerSoftBg}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 10">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnExcluirItemTapped" />
+                                            </Border.GestureRecognizers>
+                                            <Path Data="M6,19C6,20.1 6.9,21 8,21H16C17.1,21 18,20.1 18,19V7H6V19ZM19,4H15.5L14.5,3H9.5L8.5,4H5V6H19V4Z"
+                                                  Fill="{StaticResource DangerColor}"
+                                                  Aspect="Uniform"
+                                                  WidthRequest="16"
+                                                  HeightRequest="16"
+                                                  HorizontalOptions="Center"
+                                                  VerticalOptions="Center"
+                                                  InputTransparent="True" />
+                                        </Border>
+                                    </HorizontalStackLayout>
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Grid>
+
+        <Border Grid.Row="1"
+                WidthRequest="60"
+                HeightRequest="60"
+                BackgroundColor="{StaticResource BrandPrimary}"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 30"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,22,24">
+            <Border.Shadow>
+                <Shadow Brush="#2563EB" Offset="0,6" Radius="14" Opacity="0.35" />
+            </Border.Shadow>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnAdicionarTapped" />
+            </Border.GestureRecognizers>
+            <Path Data="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"
+                  Fill="White"
+                  Aspect="Uniform"
+                  WidthRequest="26"
+                  HeightRequest="26"
+                  HorizontalOptions="Center"
+                  VerticalOptions="Center"
+                  InputTransparent="True" />
+        </Border>
+
+    </Grid>
+</ContentPage>

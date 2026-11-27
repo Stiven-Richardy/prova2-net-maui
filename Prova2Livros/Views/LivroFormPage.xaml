@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Prova2Livros.Views.LivroFormPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource AppBg}">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto, *"
+              Padding="16,16,20,8"
+              ColumnSpacing="12"
+              MaximumWidthRequest="760">
+            <Border Grid.Column="0"
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    BackgroundColor="{StaticResource CardBg}"
+                    Stroke="{StaticResource CardBorder}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnVoltarTapped" />
+                </Border.GestureRecognizers>
+                <Path Data="M15.41,7.41L14,6L8,12L14,18L15.41,16.59L10.83,12L15.41,7.41Z"
+                      Fill="{StaticResource TextPrimary}"
+                      Aspect="Uniform"
+                      WidthRequest="20"
+                      HeightRequest="20"
+                      HorizontalOptions="Center"
+                      VerticalOptions="Center"
+                      InputTransparent="True" />
+            </Border>
+
+            <Label x:Name="TituloPaginaLabel"
+                   Grid.Column="1"
+                   Text="Novo Livro"
+                   TextColor="{StaticResource TextPrimary}"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="22,12,22,24" Spacing="18" MaximumWidthRequest="760">
+
+                <Border WidthRequest="84"
+                        HeightRequest="84"
+                        BackgroundColor="{StaticResource CardBg}"
+                        Stroke="{StaticResource CardBorder}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 42"
+                        HorizontalOptions="Center"
+                        Margin="0,4,0,8">
+                    <Border.Shadow>
+                        <Shadow Brush="#0F172A" Offset="0,4" Radius="12" Opacity="0.08" />
+                    </Border.Shadow>
+                    <Path Data="M18,2H6C4.9,2 4,2.9 4,4V20C4,21.1 4.9,22 6,22H18C19.1,22 20,21.1 20,20V4C20,2.9 19.1,2 18,2ZM9,4H11V9L10,8.25L9,9V4ZM18,20H6V4H7V13L10,10.75L13,13V4H18V20Z"
+                          Fill="{StaticResource BrandPrimary}"
+                          Aspect="Uniform"
+                          WidthRequest="36"
+                          HeightRequest="36"
+                          HorizontalOptions="Center"
+                          VerticalOptions="Center" />
+                </Border>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Nome do Livro *"
+                           TextColor="{StaticResource TextSecondary}"
+                           FontSize="13"
+                           FontAttributes="Bold" />
+                    <Border x:Name="NomeBorder"
+                            BackgroundColor="{StaticResource CardBg}"
+                            Stroke="{StaticResource CardBorder}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="14,4">
+                        <Entry x:Name="NomeEntry"
+                               Placeholder="Ex.: Arquitetura Limpa"
+                               PlaceholderColor="{StaticResource Gray400}"
+                               TextColor="{StaticResource TextPrimary}"
+                               BackgroundColor="Transparent"
+                               FontSize="15"
+                               Focused="OnCampoFocused"
+                               Unfocused="OnCampoUnfocused"
+                               TextChanged="OnCampoTextChanged" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Nome do Autor *"
+                           TextColor="{StaticResource TextSecondary}"
+                           FontSize="13"
+                           FontAttributes="Bold" />
+                    <Border x:Name="AutorBorder"
+                            BackgroundColor="{StaticResource CardBg}"
+                            Stroke="{StaticResource CardBorder}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="14,4">
+                        <Entry x:Name="AutorEntry"
+                               Placeholder="Ex.: Robert C. Martin"
+                               PlaceholderColor="{StaticResource Gray400}"
+                               TextColor="{StaticResource TextPrimary}"
+                               BackgroundColor="Transparent"
+                               FontSize="15"
+                               Focused="OnCampoFocused"
+                               Unfocused="OnCampoUnfocused"
+                               TextChanged="OnCampoTextChanged" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="E-mail do Autor *"
+                           TextColor="{StaticResource TextSecondary}"
+                           FontSize="13"
+                           FontAttributes="Bold" />
+                    <Border x:Name="EmailBorder"
+                            BackgroundColor="{StaticResource CardBg}"
+                            Stroke="{StaticResource CardBorder}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="14,4">
+                        <Entry x:Name="EmailEntry"
+                               Placeholder="Ex.: autor@editora.com"
+                               PlaceholderColor="{StaticResource Gray400}"
+                               TextColor="{StaticResource TextPrimary}"
+                               BackgroundColor="Transparent"
+                               Keyboard="Email"
+                               FontSize="15"
+                               Focused="OnCampoFocused"
+                               Unfocused="OnCampoUnfocused"
+                               TextChanged="OnCampoTextChanged" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Grid.Column="0"
+                               Text="ISBN *"
+                               TextColor="{StaticResource TextSecondary}"
+                               FontSize="13"
+                               FontAttributes="Bold" />
+                        <Label x:Name="IsbnStatusLabel"
+                               Grid.Column="1"
+                               Text="0/13 dígitos"
+                               TextColor="{StaticResource TextMuted}"
+                               FontSize="12"
+                               FontAttributes="Bold" />
+                    </Grid>
+                    <Border x:Name="IsbnBorder"
+                            BackgroundColor="{StaticResource CardBg}"
+                            Stroke="{StaticResource CardBorder}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="14,4">
+                        <Entry x:Name="IsbnEntry"
+                               Placeholder="978-85-5080-460-6"
+                               PlaceholderColor="{StaticResource Gray400}"
+                               TextColor="{StaticResource TextPrimary}"
+                               BackgroundColor="Transparent"
+                               Keyboard="Telephone"
+                               MaxLength="17"
+                               FontSize="15"
+                               Focused="OnCampoFocused"
+                               Unfocused="OnCampoUnfocused"
+                               TextChanged="OnIsbnTextChanged" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <Border x:Name="ErroBanner"
+                        IsVisible="False"
+                        BackgroundColor="{StaticResource DangerSoftBg}"
+                        Stroke="{StaticResource DangerColor}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="12">
+                    <Label x:Name="ErroLabel"
+                           TextColor="{StaticResource DangerColor}"
+                           FontSize="13" />
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="2"
+                BackgroundColor="{StaticResource CardBg}"
+                Stroke="{StaticResource CardBorder}"
+                StrokeThickness="1"
+                Padding="22,14">
+            <Button x:Name="SalvarBtn"
+                    Text="Salvar Livro"
+                    BackgroundColor="{StaticResource BrandPrimary}"
+                    TextColor="{StaticResource White}"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    CornerRadius="14"
+                    HeightRequest="52"
+                    MaximumWidthRequest="716"
+                    Clicked="OnSalvarClicked" />
+        </Border>
+
+    </Grid>
+</ContentPage>
